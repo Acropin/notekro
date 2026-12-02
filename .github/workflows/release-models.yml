@@ -1,0 +1,85 @@
+name: Release Voice Models
+
+on:
+  push:
+    tags:
+      - 'models-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. models-v1)'
+        required: true
+        default: 'models-v1'
+
+# Least-privilege default; only the release job gets write access to contents
+permissions: {}
+
+jobs:
+  publish-models:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate signing secret is configured
+        env:
+          ED25519_PRIVATE_KEY_HEX: ${{ secrets.ED25519_PRIVATE_KEY_HEX }}
+        run: |
+          if [ -z "$ED25519_PRIVATE_KEY_HEX" ]; then
+            echo "ERROR: Set ED25519_PRIVATE_KEY_HEX in Repository Secrets before running release."
+            exit 1
+          fi
+
+      - name: Set up Python & PyNaCl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --no-cache-dir pynacl==1.5.0
+
+      - name: Fetch verified upstream models
+        run: |
+          set -euo pipefail
+          mkdir -p assets tmp_piper_hi tmp_piper_en
+
+          curl -fSL --retry 3 "https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip" -o assets/vosk-hi-small-v1.zip
+          curl -fSL --retry 3 "https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip" -o assets/vosk-en-small-v1.zip
+          curl -fSL --retry 3 "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin" -o assets/whisper-tiny-q5-v1.bin
+          curl -fSL --retry 3 "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin" -o assets/whisper-base-q5-v1.bin
+
+          curl -fSL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx" -o tmp_piper_hi/hi_IN-rohan-medium.onnx
+          curl -fSL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx.json" -o tmp_piper_hi/hi_IN-rohan-medium.onnx.json
+          (cd tmp_piper_hi && zip -9 ../assets/piper-hi-v1.zip *)
+
+          curl -fSL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o tmp_piper_en/en_US-lessac-medium.onnx
+          curl -fSL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o tmp_piper_en/en_US-lessac-medium.onnx.json
+          (cd tmp_piper_en && zip -9 ../assets/piper-en-v1.zip *)
+
+      - name: Compute SHA-256 checksums, verify integrity, and sign models.json
+        env:
+          ED25519_PRIVATE_KEY_HEX: ${{ secrets.ED25519_PRIVATE_KEY_HEX }}
+        run: |
+          RELEASE_TAG="${{ inputs.tag || github.ref_name }}"
+          python3 scripts/prepare_models_release.py \
+            --manifest models.json \
+            --assets-dir assets \
+            --tag "${RELEASE_TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --release-notes RELEASE_NOTES.md \
+            --checksums-file SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Voice Models ${{ (inputs.tag || github.ref_name) }}"
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          fail_on_unmatched_files: true
+          files: |
+            assets/*
+            models.json
+            models.json.sig
+            SHA256SUMS.txt

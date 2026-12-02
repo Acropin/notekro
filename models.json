@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "modelsVersion": "models-v1",
+  "minAppVersion": "1.0.0",
+  "releasedAt": "2026-12-02T00:00:00Z",
+  "models": [
+    {
+      "id": "vosk-hi-small",
+      "name": "Vosk Small Hindi",
+      "language": "hi",
+      "engine": "vosk",
+      "type": "stt",
+      "sizeBytes": 52000000,
+      "compressedSizeBytes": 44000000,
+      "format": "zip",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/vosk-hi-small-v1.zip",
+      "mirrorUrls": [
+        "https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 1500,
+      "accuracyNote": "Good for clean Hindi speech & custom team names",
+      "speedNote": "Fast real-time streaming",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "officialSourceUrl": "https://alphacephei.com/vosk/models"
+    },
+    {
+      "id": "vosk-en-small",
+      "name": "Vosk Small English (Indian/US)",
+      "language": "en",
+      "engine": "vosk",
+      "type": "stt",
+      "sizeBytes": 50000000,
+      "compressedSizeBytes": 41000000,
+      "format": "zip",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/vosk-en-small-v1.zip",
+      "mirrorUrls": [
+        "https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 1500,
+      "accuracyNote": "Good for English tasks & custom vocabulary",
+      "speedNote": "Fast real-time streaming",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "officialSourceUrl": "https://alphacephei.com/vosk/models"
+    },
+    {
+      "id": "whisper-tiny-q5",
+      "name": "Whisper Tiny (Q5_1 Quantized)",
+      "language": "hi-en",
+      "engine": "whisper",
+      "type": "stt",
+      "sizeBytes": 75000000,
+      "compressedSizeBytes": 32000000,
+      "format": "bin",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/whisper-tiny-q5-v1.bin",
+      "mirrorUrls": [
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 2048,
+      "accuracyNote": "Decent Hinglish & auto language switch; lighter on RAM",
+      "speedNote": "Fast on mid-range & low-end phones",
+      "licenseName": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "officialSourceUrl": "https://huggingface.co/ggerganov/whisper.cpp"
+    },
+    {
+      "id": "whisper-base-q5",
+      "name": "Whisper Base (Q5_1 Quantized)",
+      "language": "hi-en",
+      "engine": "whisper",
+      "type": "stt",
+      "sizeBytes": 148000000,
+      "compressedSizeBytes": 60000000,
+      "format": "bin",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/whisper-base-q5-v1.bin",
+      "mirrorUrls": [
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 3500,
+      "accuracyNote": "Best Hinglish accuracy (Rahul ne teen tasks complete kiye)",
+      "speedNote": "Moderate speed; needs >= 3.5 GB RAM",
+      "licenseName": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "officialSourceUrl": "https://huggingface.co/ggerganov/whisper.cpp"
+    },
+    {
+      "id": "piper-hi",
+      "name": "Piper Hindi Voice (Rohan Medium)",
+      "language": "hi",
+      "engine": "piper",
+      "type": "tts",
+      "sizeBytes": 63000000,
+      "compressedSizeBytes": 52000000,
+      "format": "zip",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/piper-hi-v1.zip",
+      "mirrorUrls": [
+        "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 2048,
+      "accuracyNote": "Natural neural Hindi voice",
+      "speedNote": "Fast ONNX inference",
+      "licenseName": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "officialSourceUrl": "https://huggingface.co/rhasspy/piper-voices"
+    },
+    {
+      "id": "piper-en",
+      "name": "Piper English Voice (Lessac Medium)",
+      "language": "en",
+      "engine": "piper",
+      "type": "tts",
+      "sizeBytes": 63000000,
+      "compressedSizeBytes": 52000000,
+      "format": "zip",
+      "url": "https://github.com/Acropin/notekro/releases/download/models-v1/piper-en-v1.zip",
+      "mirrorUrls": [
+        "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx"
+      ],
+      "version": "1",
+      "sha256": "REPLACE_WITH_SHA256",
+      "minRamMb": 2048,
+      "accuracyNote": "Natural neural English voice",
+      "speedNote": "Fast ONNX inference",
+      "licenseName": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "officialSourceUrl": "https://huggingface.co/rhasspy/piper-voices"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+assets/
+tmp_piper_*/
+*.zip
+*.bin
+*.onnx
+ed25519_private.hex
+RELEASE_NOTES.md
+__pycache__/
+.DS_Store
